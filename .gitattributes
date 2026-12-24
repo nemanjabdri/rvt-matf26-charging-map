@@ -1,0 +1,7 @@
+# Shell scripts must keep LF line endings so they work on macOS/Linux.
+bin/_run text eol=lf
+bin/activate text eol=lf
+bin/node text eol=lf
+bin/npm text eol=lf
+bin/npx text eol=lf
+bin/sls text eol=lf
