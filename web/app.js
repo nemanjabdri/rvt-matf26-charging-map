@@ -62,16 +62,16 @@ const showChargers = (data) => {
   status.textContent = `Prikazano ${positions.length} punjaca`;
 };
 
-const loadChargers = async (town) => {
+const loadChargers = async (town, all = false) => {
   if (!API_URL) {
     throw new Error("API adresa nije podesena.");
   }
 
   status.textContent = "Ucitavanje...";
 
-  const response = await fetch(
-    `${API_URL}/chargers?town=${encodeURIComponent(town)}`
-  );
+  const query = all ? "all=true" : `town=${encodeURIComponent(town)}`;
+
+  const response = await fetch(`${API_URL}/chargers?${query}`);
 
   const data = await response.json();
 
@@ -86,6 +86,12 @@ document.querySelector("#search").addEventListener("submit", (event) => {
   event.preventDefault();
   loadChargers(document.querySelector("#town").value).catch((error) => {
     status.textContent = `Greška: ${error.message}. Detalji su u konzoli browsera.`;
+  });
+});
+
+document.querySelector("#show-all").addEventListener("click", () => {
+  loadChargers("", true).catch((error) => {
+    status.textContent = `Greska: ${error.message}`;
   });
 });
 
