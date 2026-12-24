@@ -51,3 +51,35 @@ footer {
   font-size: 0.85rem;
   text-align: center;
 }
+
+#legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+#legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+#legend i {
+  width: 12px;
+  height: 12px;
+  border: 1px solid white;
+  border-radius: 50%;
+}
+
+.verified {
+  background: #16a34a;
+}
+
+.unverified {
+  background: #dc2626;
+}
+
+.unknown {
+  background: #6b7280;
+}

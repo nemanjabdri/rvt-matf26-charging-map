@@ -35,6 +35,18 @@ const popupFor = (charger) => {
   return popup;
 };
 
+const markerColor = (charger) => {
+  if (charger.isRecentlyVerified === true) {
+    return "#16a34a";
+  }
+
+  if (charger.isRecentlyVerified === false) {
+    return "#dc2626";
+  }
+
+  return "#6b7280";
+};
+
 const showChargers = (data) => {
   markers.clearLayers();
 
@@ -48,7 +60,13 @@ const showChargers = (data) => {
       continue;
     }
 
-    L.marker([lat, lon]).bindPopup(popupFor(charger)).addTo(markers);
+    L.circleMarker([lat, lon], {
+      radius: 8,
+      color: "#ffffff",
+      weight: 2,
+      fillColor: markerColor(charger),
+      fillOpacity: 0.8
+    }).bindPopup(popupFor(charger)).addTo(markers);
 
     positions.push([lat, lon]);
   }
