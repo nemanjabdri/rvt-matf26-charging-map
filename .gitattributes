@@ -5,3 +5,4 @@ bin/node text eol=lf
 bin/npm text eol=lf
 bin/npx text eol=lf
 bin/sls text eol=lf
+scripts/start.sh text eol=lf
